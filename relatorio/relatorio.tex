@@ -1,6 +1,7 @@
 \documentclass[11pt]{scrartcl}
 \usepackage[sexy]{evanptgs}
 \usepackage{braket}
+\usepackage{float}
 \numberwithin{example}{section}
 
 \begin{document}
@@ -13,36 +14,60 @@
 \tableofcontents
 \newpage
 
+
 \section{Introdução e Notação}
 
+\addtocounter{subsection}{-1}
+
+\subsection{Pré-requisitos matemáticos}
+
+Essa seção é apenas para relembrar o produto tensorial (fundamental para construir a teoria necessária), que pode não ter sido explorado tanto em um primeiro curso de álgebra linear. 
+
+\begin{definition}
+  Sejam $V$ e $W$ espaços vetorias sobre um mesmo corpo $k$. O \vocab{produto tensorial} $V \otimes_k W$ é o grupo abeliano gerado pelos elementos da forma $v \otimes w$, sujeito as relações:
+  \begin{align*}
+    (v_1 + v_2) \otimes w = v_1 \otimes w + v_2 \otimes w \\
+    v \otimes (w_1 + w_2) = v \otimes w_1 + v \otimes w_2 \\
+    (c \cdot v) \otimes w = v \otimes (c \cdot w)
+  \end{align*}
+  (aqui $c \in k$). Como é um espaço vetorial, a sua ação é dada por $c \cdot (v \otimes w) = (c\cdot v) \otimes w = v \otimes (c \cdot w)$.
+\end{definition}
+
+\begin{proposition}
+  Sejam $V$ e $W$ espaços vetorias de dimensão finita sobre $k$. Se $e_1,\dots,e_m$ é uma base de $V$ e $f_1,\dots,f_n$ é uma base de $W$, então a base de $V \otimes_k W$ é $e_i \otimes f_j$, onde $i = 1,\dots, m$ e $j = 1,\dots, n$.
+\end{proposition}
+
+\begin{remark}
+   De forma análoga ao produto cartesiano $A \times B$ de conjuntos, você pode fazer o produto tensorial de quaisquer dois espaços vetorais $V$ e $W$ sobre um mesmo corpo $k$; a relação entre $V$ e $W$ é completamente irrelevante. 
+   Podemos imaginar que $\otimes$ é uma espécie de ``parede'' em que escalares em $k$ podem atravessá-la, mas mantém os elementos de $V$ e $W$ separados. 
+
+   Isso significa que mesmo se $V$ e $W$ tem alguma relação entre si, o produto tensorial não ``lembra'' disso. Então, por exemplo, $v \otimes 1 \neq 1 \otimes v$.
+\end{remark}
+
+\newpage
+
 \subsection{Estados quânticos e medições}
-
 Aqui utilizaremos a notação \textbf{bra-ket} (muito utilizada por físicos), onde um vetor é denotado por $\ket \bullet$, onde $\bullet$ é um nome de variável. 
-
 \begin{example}
-   Se $H$ é um espaço de Hilbert, com $\dim H = n < \infty$, os elementos base de $H$ são comumente definidos como
-   \begin{align*}
-     \ket 0, \ket 1, \dots , \ket {n-1}
-   \end{align*}
-   (em vez de $e_i$) e um elemento qualquer de $H$ é denotado por 
-   \begin{align*}
-       \ket \psi, \ket \phi, \dots
-   \end{align*}
-   
+Se $H$ é um espaço de Hilbert, com $\dim H = n < \infty$, os elementos base de $H$ são comumente definidos como
+  \begin{align*}
+    \ket 0, \ket 1, \dots , \ket {n-1}
+  \end{align*}
+(em vez de $e_i$) e um elemento qualquer de $H$ é denotado por 
+\begin{align*}
+  \ket \psi, \ket \phi, \dots
+\end{align*}
 \end{example}
 
 Para qualquer $\ket \psi \in H$, existe o seu dual canônico em $H ^\vee$, que denotamos por $\bra \psi$.
-
 \begin{example}
-   Se $\dim H = 2$, temos $\ket \phi = \begin{bmatrix} \alpha \\ \beta \end{bmatrix}$ em uma base ortonormal, então $\bra \psi = \begin{bmatrix} \overline \alpha & \overline \beta \end{bmatrix}$.
+  Se $\dim H = 2$, temos $\ket \phi = \begin{bmatrix} \alpha \\ \beta \end{bmatrix}$ em uma base ortonormal, então $\bra \psi = \begin{bmatrix} \overline \alpha & \overline \beta \end{bmatrix}$.
 
-   Se $\ket \phi = \begin{bmatrix} \gamma \\ \delta \end{bmatrix}$, temos que o produto interno entre $\bra \psi$ e $\ket \phi$ é
-   \begin{align*}
-     \braket{\psi|\phi} = \begin{bmatrix} \overline \alpha & \overline \beta \end{bmatrix} \begin{bmatrix} \gamma \\ \delta \end{bmatrix} = \overline \alpha \gamma + \overline \beta \delta.
-   \end{align*}
+  Se $\ket \phi = \begin{bmatrix} \gamma \\ \delta \end{bmatrix}$, temos que o produto interno entre $\bra \psi$ e $\ket \phi$ é
+  \begin{align*}
+    \braket{\psi|\phi} = \begin{bmatrix} \overline \alpha & \overline \beta \end{bmatrix} \begin{bmatrix} \gamma \\ \delta \end{bmatrix} = \overline \alpha \gamma + \overline \beta \delta.
+  \end{align*}
 \end{example}
-
-\subsubsection{O Espaço de Estados}
 
 \begin{definition}
   Dado um espaço de Hilbert $H$ com $\dim H = n$, um \vocab{qubit} é um elemento não zero $\ket \psi \in H$.   
@@ -50,11 +75,20 @@ Para qualquer $\ket \psi \in H$, existe o seu dual canônico em $H ^\vee$, que d
 
 Ou seja, se $H = \CC^{\oplus 2}$, um qubit é algo da forma
 \begin{align*}
-    \ket \psi = \alpha \ket 0 + \beta \ket 1,
+  \ket \psi = \alpha \ket 0 + \beta \ket 1,
 \end{align*}
-onde $\alpha$ e $\beta$ não podem ser ambos zero. 
-
+onde $\alpha$ e $\beta$ não podem ser ambos zero. Nós normalmente normalizamos para que $|\alpha|^2 + |\beta|^2 = 1$. 
 \subsubsection{Observações}
+\begin{definition}
+  Seja $V$ um espaço de produto interno com dimensão finita. Para um mapa $T:V \to V$, as condições a seguir são equivalentes:
+  \begin{itemize}
+    \ii $\left<Tx, y\right> = \left<x, Ty\right>$ para quaisquer $x,y \in V$.
+    \ii $T = T^\dagger$. 
+\end{itemize}
+\end{definition}
+Um mapa $T$ que satisfaz essas condições é chamado de \vocab{Hermitiano}.
+
+
 
 A forma que observações funcionam é estranha e (como não somos físicos) iremos nos restringir somente a descrição matemática dessa \textit{quantum framework}:
 
@@ -73,6 +107,26 @@ A forma que observações funcionam é estranha e (como não somos físicos) ire
 \end{itemize}
 
 \subsubsection{Entreleçamento}
+Escrevemos \(\ket{ij}=\ket{i}\otimes\ket{j}\) para os estados da base de
+dois qubits. Um estado puro \(\ket{\psi}=\sum_{i,j=0}^1 c_{ij}\ket{ij}\)
+é \emph{separável} se pode ser escrito como
+\(\ket{u}\otimes\ket{v}\). Nesse caso, \(c_{ij}=u_i v_j\), e medir um
+qubit preserva o estado do outro. Quando essa fatoração é impossível,
+dizemos que os qubits estão \emph{entrelaçados}.
+
+No \emph{estado singleto},
+\[
+  \ket{\Psi^-}=\frac{\ket{01}-\ket{10}}{\sqrt{2}},
+\]
+uma medição dos dois qubits na base computacional produz \(01\) ou \(10\),
+cada um com probabilidade \(1/2\). Medindo apenas o primeiro qubit, o
+resultado é aleatório, mas, se obtivermos \(0\), o segundo estará em
+\(\ket{1}\). Se obtivermos \(1\), estará em \(\ket{0}\). Podemos verificar
+o entrelaçamento diretamente. Em todo estado produto vale
+\(c_{00}c_{11}=c_{01}c_{10}\), enquanto no singleto esses produtos valem
+\(0\) e \(-1/2\). Em Shor, a medição de um qubit também seleciona os
+estados compatíveis no outro.
+
 
 \subsection{Circuitos Quânticos}
 
@@ -84,4 +138,649 @@ Em mecânica quântica, como podemos ter \textit{combinações lineares} de elem
     Portas lógicas quânticas são matrizes unitárias. 
 \end{definition}
 
+Por linearidade, sua ação nos estados da base determina o que ela faz em
+qualquer superposição. Por exemplo, a porta de Hadamard \(H\) age por
+\[
+  H\ket{0}=\frac{\ket{0}+\ket{1}}{\sqrt{2}}=\ket{+},
+  \qquad
+  H\ket{1}=\frac{\ket{0}-\ket{1}}{\sqrt{2}}=\ket{-}.
+\]
+Os dois estados dão \(0\) e \(1\) com as mesmas probabilidades. O sinal
+relativo se torna observável ao aplicar \(H\) outra vez, pois
+\(H\ket{+}=\ket{0}\) e \(H\ket{-}=\ket{1}\).
+
+Uma porta controlada aplica \(U\) ao alvo quando o controle vale \(1\) e
+aplica a identidade quando ele vale \(0\). A CNOT, por exemplo, envia
+\(\ket{b,c}\) a \(\ket{b,b\oplus c}\), onde \(\oplus\) é a soma módulo
+dois. A Toffoli inverte o alvo quando seus dois controles valem \(1\).
+Em uma superposição, a mesma regra atua em cada termo. Daí segue que
+\[
+  \mathrm{CNOT}\bigl(\ket{+}\otimes\ket{0}\bigr)
+  =\frac{\ket{00}+\ket{11}}{\sqrt{2}}.
+\]
+Esse exemplo demonstra o \emph{teorema da não clonagem}. Qualquer porta
+que copie \(\ket{0}\) e \(\ket{1}\) para um alvo inicializado em
+\(\ket{0}\) é obrigada, por linearidade, a produzir a superposição acima
+para a entrada \(\ket{+}\). Duas cópias independentes de \(\ket{+}\)
+teriam também componentes em \(\ket{01}\) e \(\ket{10}\).
+
+\newpage
+\section{Algoritmo de Shor}
+Essa seção será essencialmente uma tradução da explicação contida em \cite{napkin}, que foi o recurso julgado mais útil para entedermos a teoria por trás do algoritmo de Shor.
+
+\subsection{Transformada quântica de Fourier}
+
+Nós não discutimos a transformada clássica de Fourier aqui. Porém, na transformada clássica, precisamos multiplicar uma matriz $N \times N$ com um vetor de dimensão $N$, o que custa $O(N^2)$. No entanto, com um computador quântico, podemos 
+fazer isso usando $O((\log N)^2)$ portas quânticas quando $N = 2^n$, em um sistema com $n$ qubits.
+
+\textbf{Notação.} No que segue, $\ket x$ significa $\ket{x_n} \otimes \ket{x_{n-1}} \otimes \cdots \otimes \ket{x_1}$, onde $x = x_nx_{n-1}\dots x_1$ em binário. Por exemplo, se $n = 3$, $\ket 6 = \ket 1 \otimes \ket 1 \otimes \ket 0$. 
+Também nos referimos a $0.x_1x_2\dots x_n$ como binário.
+
+Observe que o espaço de qubit $n$ dimensional agora terá a base ortonormal $$\ket 0, \ket 1,\dots, \ket {N-1}.$$
+
+\begin{definition}
+    Considere um estado 
+    \begin{align*}
+      \ket \psi = \sum_{k = 0}^{N - 1}x_k \ket k.
+    \end{align*}
+    A \vocab{transformada quântica de Fourier} é definida por
+    \begin{align*}
+      U_{\text{QFT}}(\ket \psi) = \frac 1 {\sqrt N}\sum_{j = 0}^{N-1} \left(\sum_{k = 0}^{N-1}\omega_N^{jk}x_k\right)\ket j
+    \end{align*}
+    onde $\omega_N = \exp\left(\frac {2\pi i} N\right)$.
+\end{definition}
+
+Em outras palavras, usando a base $\ket 0,\dots \ket{N-1}$, $U_{\text{QFT}}$ é dada pela matriz
+\begin{align*}
+  U_{\text{QFT}} = \frac 1 {\sqrt N} \begin{bmatrix} 1 & 1 & 1 & \cdots & 1 \\
+  1 & \omega_N & \omega^2_N & \cdots & \omega_N^{N-1} \\
+1 & \omega^2_N & \omega^4_N & \cdots & \omega_N^{2(N-1)}\\
+\vdots & \vdots & \vdots & \ddots & \vdots \\
+1 & \omega_N^{N-1} & \omega^{2(N-1)}_N & \cdots &\omega_N^{(N-1)^2}\end{bmatrix}.
+\end{align*}
+Isso é curiosamente a mesma definição da transformada clássica de Fourier, exceto pelo fator $\sqrt N$ adicional para que $U_{\text{QFT}}$ seja unitária. Mas, a mágica vem porque a matriz pode ser reescrita:
+
+\begin{proposition}[Representação tensorial]
+   Seja $\ket x = \ket{x_n x_{n-1}\dots x_1}$. Então
+   \begin{align*}
+     U_{\text{QFT}}(\ket{x_nx_{n-1}\dots x_1}) = \frac 1 {\sqrt N}&\left(\ket 0 + \exp(2\pi i \cdot 0.x_1)\ket 1\right) \\
+                                                                  &\otimes \left(\ket 0 + \exp(2\pi i \cdot 0.x_2x_1)\ket 1\right) \\
+                                                                  &\otimes \dots \\
+                                                                  &\otimes \left(\ket 0 + \exp(2\pi i \cdot 0.x_n\dots x_1)\ket 1\right)
+   \end{align*}
+\end{proposition}
+
+Logo, usando estados entrelaçados, a transformada quântica de Fourier pode usar esse truque de ``multiplicação por produto tensorial'' que não é possível classicamente.
+
+Definindo as matrizes de rotação
+\begin{align*}
+  R_k = \begin{bmatrix} 1 & 0 \\ 0 & \exp(2\pi i/2^k) \end{bmatrix},
+\end{align*}
+com uma análise um pouco mais aprofundada de circuitos quânticos, podemos escrever a transformada indutivamente como:
+
+\begin{figure}[H]
+\centering
+      \includegraphics[width = 0.85\textwidth]{circuito_fourier.png}
+      \label{fig:qft}
+\end{figure}
+
+Logo, a transformada quântica de Fourier é alcançável com $O(n^2)$ portas, o que é muito melhor que as $O(N\log N)$ operações alcançadas pela transformada rápida clássica de Fourier (quando $N = 2^n$). 
+
+\subsection{O algoritmo}
+
+A transformada quântica de Fourier é a peça central do algoritmo de Shor.
+Agora que dispomos dela, podemos resolver o problema da fatoração.
+
+Sejam \(p,q>3\) primos ímpares distintos. A ideia principal é transformar
+o problema de fatorar um inteiro \(M=pq\) no de encontrar a ordem de
+\(x\) módulo \(M\). Este último é um problema de periodicidade que a
+transformada quântica de Fourier nos permitirá resolver. Mais
+precisamente, dizemos que uma classe $x \pmod M$ é \emph{boa}
+se
+\begin{enumerate}[(i)]
+  \ii $\text{mdc}(x, M) = 1$, \\
+  \ii A ordem $r$ de $x \pmod M$ é par e \\
+  \ii Fatorando $0 \equiv (x^{r/2} - 1)(x^{r/2} + 1)\pmod M$, nenhum dos dois fatores é múltiplo de $M$.
+\end{enumerate}
+
+\begin{remark}
+   Para $M = pq$, pelo menos metades dos resíduos em $(\ZZ/M\ZZ)^\times$ são bons.  
+\end{remark}
+
+Portanto, se soubermos encontrar a ordem de um elemento arbitrário
+\(x\in(\mathbb Z/M\mathbb Z)^\times\), basta continuar sorteando \(x\)
+até obter uma classe boa (o que acontece em mais da metade das vezes).
+Assim que isso ocorrer, calculamos \(\operatorname{mdc}(x^{r/2}-1,M)\)
+pelo algoritmo de Euclides para obter um dos fatores primos de \(M\),
+e a fatoração está resolvida.
+
+Como encontramos essa ordem? A ideia é simples. Começamos gerando uma
+sequência de período \(r\).
+
+\begin{example}
+  Suponha que estamos tentando fatorar $M = 77$, selecionamos aleatoriamente $x = 2$ e queremos achar a sua ordem $r$. Seja $n = 13$, $N = 2^{13}$ e comece inicializando o estado
+  \begin{align*}
+    \ket \psi = \frac 1 {\sqrt N}\sum_{k = 0}^{N-1}\ket k.
+  \end{align*}
+  Agora, construa um circuito $U_x$ (depende de $x$) que leva $\ket k \ket 0$ para $\ket k \ket {x^k\text{ mod }M}$. Aplicando isso para $\ket \psi \otimes \ket 0$ nos dá
+  \begin{align*}
+    U(\ket \psi \ket 0) = \frac 1 {\sqrt N}\sum_{k = 0}^{N-1}\ket k \otimes \ket{x^k\text{ mod }M}.
+  \end{align*}
+  Agora suponha que medimos o segundo qubit, e observamos o estado $\ket {51}$ (note que $2^7 \equiv 51 \pmod {77}$). Isso nos diz que o estado colapsado é, desconsiderando escalares,
+  \begin{align*}
+    (\ket 7 + \ket{7 + r} + \ket{7 + 2r} + \dots) \otimes \ket{51}.
+  \end{align*}
+\end{example}
+O principal custo do procedimento está no circuito \(U_x\). Embora
+possamos calcular \(x^k\bmod M\) pelo método dos quadrados sucessivos,
+implementar esse cálculo continua sendo a etapa mais trabalhosa.
+
+Em geral, procedemos da seguinte maneira.
+\begin{itemize}
+  \item Escolhemos \(N=2^n\) suficientemente grande, por exemplo,
+        \(N\geq M^2\).
+  \item Preparamos o estado
+        \(\displaystyle\ket{\psi}=\sum_{k=0}^{2^n-1}\ket{k}\),
+        omitindo aqui o fator de normalização.
+  \item Construímos um circuito \(U_x\) que calcula \(\ket{x^k\bmod M}\).
+  \item Aplicamos o circuito para obter o estado
+        \[
+          \frac{1}{\sqrt N}\sum_{k=0}^{2^n-1}
+             \ket{k}\otimes\ket{x^k\bmod M}.
+        \]
+  \item Medimos o segundo qubit. Com isso, o primeiro colapsa
+        para uma superposição de expoentes espaçados de \(r\) em \(r\).
+        Denotemos por
+        \(\ket{\phi}\) o estado desse qubit à esquerda.
+\end{itemize}
+Suponhamos que apliquemos agora a transformada quântica de Fourier ao
+registrador da esquerda, no estado \(\ket{\phi}\). Como as amplitudes
+seguem um padrão de período \(r\), esperamos que a transformada nos diga
+quanto vale \(r\).
+Há, porém, uma dificuldade. Sabemos que \(N\) é uma potência de dois,
+mas em geral não podemos esperar o mesmo de \(r\).
+
+Ainda assim, consideremos um estado da forma
+\[
+  \ket{\phi}=\ket{k_0}+\ket{k_0+r}+\cdots.
+\]
+Por exemplo, no caso anterior, tínhamos \(k_0=7\) quando a medição
+fornecia \(51\) para \(x=2\). Aplicando a transformada quântica de
+Fourier e escrevendo \(\omega_N=e^{2\pi i/N}\), vemos que o coeficiente
+de \(\ket{j}\) no estado transformado é, a menos de normalização,
+\[
+  \omega_N^{k_0j}
+    \bigl(\omega_N^0+\omega_N^{jr}+\omega_N^{2jr}
+          +\omega_N^{3jr}+\cdots\bigr).
+\]
+Como se trata de uma soma de raízes da unidade e \(N\) é grande, há
+interferência destrutiva, a menos que \(\omega_N^{jr}=1\).
+Em outras palavras, temos aproximadamente
+\[
+  U_{\mathrm{QFT}}\bigl(\ket{\phi}\bigr)
+  \approx
+  \sum_{\substack{0\leq j<N\\ jr/N\in\mathbb Z}}\ket{j},
+\]
+a menos de um fator de normalização, como de costume.
+Chegamos, assim, à seguinte conclusão: se medirmos \(U_{\mathrm{QFT}}\ket{\phi}\), obteremos um estado
+  \(\ket{j}\) para o qual \(jr/N\) está próximo de algum inteiro \(s\).
+
+  Com um pouco de sorte, podemos então usar frações contínuas para
+recuperar o valor de \(r\).
+
+\begin{example}
+  Como antes, medimos o segundo registrador, e o primeiro colapsou
+para o estado \(\ket{\phi}=\ket{7}+\ket{7+r}+\cdots\).
+Fazemos agora uma medição e obtemos \(j=4642\). Isso significa que,
+para algum inteiro \(s\), temos
+\[
+  \frac{4642r}{2^{13}}\approx s.
+\]
+Analisamos a expansão de \(4642/2^{13}\) em fração contínua.
+Os primeiros convergentes são
+\[
+  0,\quad 1,\quad \frac12,\quad \frac47,\quad
+  \frac{13}{23},\quad \frac{17}{30},\quad \frac{1152}{2033},\quad\ldots
+\]
+Assim, \(17/30\) é uma boa aproximação, o que nos dá \(s=17\) e \(r=30\)
+como candidatos. De fato, podemos verificar que \(r=30\) é a ordem
+procurada. 
+\end{example}
+Nem sempre o procedimento funciona.
+Podemos, por exemplo, ter o azar de medir \(j=0\), isto é, \(s=0\), o que
+não nos daria informação alguma. Podemos mostrar, contudo, que obtemos
+sucesso sempre que
+\[
+  \operatorname{mdc}(s,r)=1.
+\]
+Isso acontece em pelo menos uma fração \(1/\log r\) das tentativas.
+Como \(r<M\), com um número suficiente de tentativas acabaremos por
+obter a ordem correta \(r\). Esse é o algoritmo de Shor.
+
+\newpage
+\section{Fatorando um módulo RSA}
+
+Simulamos o algoritmo de Shor em NumPy para ler uma mensagem cifrada com RSA.
+O circuito estima a ordem multiplicativa de uma base módulo $N$. As frações
+contínuas convertem uma medição em um candidato à ordem, e dois máximos
+divisores comuns recuperam os fatores de $N$. Acompanhamos a mensagem
+\texttt{Bom dia} para $N=33$, contrastamos seu espectro com o de $N=15$ e
+medimos o efeito da precisão do registrador de contagem. No caso principal,
+elevar essa precisão de cinco para onze qubits aumenta a probabilidade de
+obter a ordem em uma medição de $17{,}80\%$ para $39{,}64\%$.
+
+
+
+\subsection{A carta que chega a Luciano}
+
+Luciano publica $(N,e)=(33,3)$. Gugu transforma sua mensagem em bytes UTF-8.
+Como um byte assume valores de 0 a 255, o programa escolhe o menor $h$ com
+$N^h\geq256$ e escreve cada byte em exatamente $h$ dígitos de base $N$,
+incluindo zeros iniciais. Para $N=33$ bastam dois dígitos. Para $N=15$ são
+necessários três. Cada dígito $m$ é cifrado pelo mapa RSA $c=m^e\bmod N$.
+
+\begin{center}
+  \begin{tabular}{|c|c|c|c|}
+\hline 
+Caractere & Byte & Dígitos em base 33 & Bloco cifrado \\
+\hline 
+\texttt{B} & 66  & $(2,0)$  & $(8,0)$   \\
+\hline 
+\texttt{o} & 111 & $(3,12)$ & $(27,12)$ \\
+\hline 
+\texttt{m} & 109 & $(3,10)$ & $(27,10)$ \\
+\hline
+espaço     & 32  & $(0,32)$ & $(0,32)$  \\
+\hline
+\texttt{d} & 100 & $(3,1)$  & $(27,1)$  \\
+\hline
+\texttt{i} & 105 & $(3,6)$  & $(27,18)$ \\
+\hline
+\texttt{a} & 97  & $(2,31)$ & $(8,25)$  \\
+\hline
+
+\end{tabular}
+\end{center}
+\newcommand{\codigo}[1]{\texttt{\detokenize{#1}}}
+
+Por exemplo, $97=2\cdot33+31$ e $31\equiv-2\pmod{33}$. Assim, o último
+bloco é $(2^3,(-2)^3)\equiv(8,25)\pmod{33}$. Letras acentuadas podem ocupar
+mais de um byte, e cada byte recebe seu próprio bloco. A estrutura
+\codigo{Letter} guarda apenas o módulo, o expoente público e a sequência de
+blocos cifrados.
+
+Para abrir a carta, precisamos de um expoente privado $d$. Se conhecermos
+os fatores primos $p,q$ de $N$, podemos calcular
+$d=e^{-1}\bmod (p-1)(q-1)$. A pergunta que orienta a implementação é como
+obter esses fatores com a informação fornecida por um circuito quântico.
+
+\subsection{Da fatoração a ordem multiplicativa}
+
+Seja $N=pq$, com $p$ e $q$ primos ímpares distintos. Escolhida uma base $a$
+coprima com $N$, sua \emph{ordem multiplicativa} é o menor $r>0$ tal que
+$a^r\equiv1\pmod N$. Ela é também o período de $x\mapsto a^x\bmod N$.
+De fato, $a^{x+r}\equiv a^x$ para todo $x$, e qualquer período positivo
+deve produzir $1$ quando $x=0$.
+
+Suponhamos que $r$ é par. Tomando $z=a^{r/2}\bmod N$, obtemos
+\[
+   z^2\equiv1\pmod N,
+   \qquad
+   N\mid(z-1)(z+1).
+\]
+Cada primo divisor de $N$ divide pelo menos um dos fatores $z-1$ e $z+1$.
+Um primo ímpar não pode dividir as duas, pois sua diferença é 2. Se
+$z\not\equiv\pm1\pmod N$, os dois primos ficam em lados distintos, e os
+números $\text{mdc}(z-1,N)$ e $\text{mdc}(z+1,N)$ são precisamente $p$ e $q$. Isso
+reduz a fatoração à busca de uma ordem adequada
+
+\subsection*{O papel da escolha da base}
+
+A base $a$ da busca de ordem e o expoente público $e$ do RSA desempenham
+papéis diferentes. No notebook, $e=3$ nas duas chaves. As bases de
+demonstração são $a=2$ para $N=15$ e $a=5$ para $N=33$. A versão usual de
+Shor pode sortear bases. Se $1<\text{mdc}(a,N)<N$, esse próprio cálculo fornece
+um fator. Se a ordem for ímpar ou $z\equiv-1$, uma nova base pode resolver
+o problema. Por exemplo, $2$ tem ordem $10$ módulo 33, mas
+$2^5\equiv-1\pmod{33}$ e os dois máximos divisores comuns são $1$ e $33$.
+A demonstração fixa bases coprimas favoráveis para que o efeito das medições
+possa ser observado isoladamente.
+\subsection*{O que colocamos nos dois registradores}
+
+O registrador de trabalho tem $n=\lceil\log_2N\rceil$ qubits. O de contagem
+tem $t$ qubits e $Q=2^t$ resultados possíveis. A precisão padrão é o menor
+$t$ tal que $2^t\ge N^2$. O experimento da Seção~\ref{sec:precisao} também
+simula valores menores de $t$.
+
+\begin{center}
+  \begin{tabular}{|c|c|c|c|c|c|}
+    \hline
+$N$ & $a$ & $n$ & $t$ & $Q$ & Matriz de amplitudes \\
+    \hline
+15 & 2 & 4 & 8  & 256  & $256\times16$ \\
+    \hline
+33 & 5 & 6 & 11 & 2048 & $2048\times64$ \\
+    \hline
+\end{tabular}
+\end{center}
+
+O elemento $A[x,w]$ é a amplitude do estado $\ket{x}\ket{w}$. Começamos com
+$A[0,1]=1$ e as demais entradas nulas. Aplicar Hadamard a cada qubit de
+contagem atribui amplitude $1/\sqrt Q$ a cada linha na coluna $w=1$. O
+registrador de trabalho começa em $1$ porque vamos acumular multiplicações.
+
+\subsection{Da exponenciação modular aos picos de Fourier}
+
+\subsection*{Exponenciação coerente}
+
+Escreva $x=\sum_j x_j2^j$ em binário. Para cada $j$, pré-calculamos
+$b_j=a^{2^j}\bmod N$. Quando $x_j=1$, o circuito move a amplitude da coluna
+$w<N$ para a coluna $b_jw\bmod N$. Essa multiplicação permuta os resíduos,
+pois $b_j$ é invertível módulo $N$. As colunas $w\geq N$ ficam fixas,
+estendendo a permutação a toda a base do registrador. Por exemplo, para
+$a=5$, $N=33$ e $x=3=(11)_2$, os dois bits ativos multiplicam o trabalho
+por $5$ e por $25$. O resultado é $125\bmod33=26$.
+
+O produto dos multiplicadores escolhidos é $a^x\bmod N$. Ao fim de
+\codigo{modular_state}, o estado conjunto é
+\begin{equation}
+  \ket{\Psi}
+  =\frac{1}{\sqrt Q}\sum_{x=0}^{Q-1}
+      \ket{x}\ket{a^x\bmod N}.
+  \label{eq:estado}
+\end{equation}
+O expoente e o seu resíduo ocupam a mesma componente do estado conjunto.
+Se vários expoentes dão o mesmo resíduo, suas amplitudes podem interferir
+quando aplicamos a transformada ao primeiro registrador.
+
+\subsection*{Por que aparece a fração \texorpdfstring{$k/r$}{k/r}?}
+
+A transformada de Fourier inversa envia $\ket{x}$ para
+$Q^{-1/2}\sum_y e^{-2\pi ixy/Q}\ket{y}$. Na convenção binária do código,
+\codigo{inverse_qft} primeiro inverte a ordem dos bits com portas SWAP.
+Para cada qubit alvo $j$, aplica as fases controladas de ângulo
+$-\pi/2^{j-i}$, com $i<j$, e depois uma Hadamard. Cada fase multiplica apenas
+as amplitudes cujos dois bits valem 1.
+
+Fixe um resíduo $w=a^u\bmod N$, com $0\le u<\min(r,Q)$. Os expoentes da
+sua coluna são $u,u+r,\ldots,u+(L_u-1)r$, onde
+$L_u=1+\lfloor(Q-1-u)/r\rfloor$. Aplicando a transformada em
+\eqref{eq:estado}, a amplitude que chega à linha $y$ nessa coluna é
+\[
+  A[y,w]
+  =\frac{e^{-2\pi iuy/Q}}{Q}
+     \sum_{j=0}^{L_u-1} e^{-2\pi i jry/Q}.
+\]
+A soma é geométrica. Quando $ry/Q$ está perto de um inteiro $k$, as parcelas
+têm fases próximas e se reforçam. Por isso os picos se concentram perto de
+$y/Q=k/r$. A probabilidade de medir apenas $y$ é a marginal
+\[
+  P(y)=\sum_w |A[y,w]|^2.
+\]
+As amplitudes se somam \emph{dentro} de cada coluna, enquanto os quadrados
+dos módulos se somam \emph{entre} colunas. O simulador calcula $P$ uma vez.
+Cada sorteio posterior dessa distribuição representa uma nova preparação e
+medição do mesmo circuito.
+\subsection{O que uma única medição permite concluir}
+
+\subsection*{Primeiro, um período que divide o tamanho da grade}
+
+Para \(N=15\) e \(a=2\), os resíduos \(1,2,4,8\) se repetem, logo
+\(r=4\). Como \(Q=256\), cada coluna ocupada tem \(L_u=256/4=64\)
+termos. A soma geométrica se anula, exceto quando
+\(4y\equiv0\pmod{256}\), isto é, quando \(y\in\{0,64,128,192\}\).
+Em cada um desses quatro pontos, cada coluna ocupada contribui com uma
+amplitude de módulo \(64/256=1/4\). Somando as probabilidades das quatro
+colunas, obtemos \(P(y)=4(1/4)^2=1/4\).
+
+No painel esquerdo da Figura~\ref{fig:graficos_picos}, o eixo horizontal
+mostra a fração \(y/Q\). Por isso, os quatro resultados aparecem como
+picos em \(0,1/4,1/2,3/4\), todos com altura de \(25\%\). As leituras
+\(1/4\) e \(3/4\) revelam a ordem \(r=4\) pelo denominador da fração
+reduzida. Já \(0\) e \(1/2\) têm denominadores \(1\) e \(2\).
+Assim, a probabilidade de recuperar a ordem com uma única medição é
+\(25\%+25\%=50\%\).
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.95\textwidth]{graficos_picos.png}
+  \caption{Probabilidade de cada resultado de medição em função da
+  fração \(y/Q\). Os dois painéis usam a mesma escala vertical.
+  À esquerda, para \(N=15\) e \(a=2\), os quatro picos coincidem com
+  pontos da grade. À direita, para \(N=33\) e \(a=5\), os dez picos
+  principais aparecem próximos das frações \(k/10\), com
+  \(k=0,\ldots,9\).}
+  \label{fig:graficos_picos}
+\end{figure}
+
+\subsection*{Quando o pico cai entre dois inteiros}
+
+Para \(N=33\) e \(a=5\), a ordem verificada na seção seguinte é
+\(r=10\). Como \(Q=2048=10\cdot204+8\), oito das dez colunas ocupadas
+têm 205 termos e as outras duas têm 204. Nesse caso, somente os centros
+\(0\) e \(1/2\) coincidem exatamente com pontos da grade de frações
+\(y/2048\).
+
+Consideremos o primeiro pico positivo do painel direito. No eixo da
+figura, seu centro ideal é \(1/10\). Na escala do inteiro medido \(y\),
+isso corresponde a \(Q/10=204{,}8\). Portanto,
+\[
+  \frac{204}{2048}<\frac{1}{10}<\frac{205}{2048}.
+\]
+Na escala da figura, essas duas leituras vizinhas ficam praticamente
+sobrepostas. A simulação permite distingui-las numericamente e fornece
+\(P(205)\approx8{,}75\%\) e \(P(204)\approx0{,}55\%\).
+
+Em geral, se \(y\) é o inteiro mais próximo de \(kQ/r\), então
+\[
+  \left|y-\frac{kQ}{r}\right|\leq\frac12
+  \qquad\Longrightarrow\qquad
+  \left|\frac{y}{Q}-\frac{k}{r}\right|\leq\frac{1}{2Q}.
+\]
+Se \(u/v\) é a forma reduzida de \(k/r\), temos \(v\leq r<N\).
+Na precisão padrão, \(Q\geq N^2\), de modo que
+\[
+  \left|\frac{y}{Q}-\frac{u}{v}\right|
+  \leq\frac{1}{2Q}<\frac{1}{2v^2}.
+\]
+O teorema de aproximação por frações contínuas garante, nesse caso, que
+\(u/v\) aparece entre os convergentes de \(y/Q\) \cite{watrous}.
+
+Mesmo uma leitura no centro exato de um pico pode revelar apenas parte
+da ordem. No painel direito, por exemplo, \(y=1024\) dá
+\(y/Q=1/2\), a forma reduzida de \(5/10\). Em geral, o denominador
+recuperado é \(v=r/\operatorname{mdc}(k,r)\). Por isso, testamos cada
+denominador candidato \(v\) pela congruência \(a^v\equiv1\pmod N\).
+Quando ela vale, verificamos se \(v\) é o menor expoente positivo com
+essa propriedade.
+
+\subsection{Das frações contínuas à leitura da carta}
+
+\subsection*{A primeira medição perde parte do denominador}
+
+Com $N=33$, $a=5$ e semente 378, a primeira leitura é $y=1024$. Os
+convergentes de $1024/2048$ são $0/1$ e $1/2$. O teste do denominador 2
+dá $5^2\equiv25\pmod{33}$. A leitura estava exatamente sobre um pico, mas
+$1/2$ é a forma reduzida de $5/10$. O numerador e o denominador perderam
+o fator 5.
+
+\subsection*{A segunda medição fornece a ordem}
+
+A leitura seguinte é $y=205$. Para encontrar os convergentes de $205/2048$,
+usamos os quocientes das seguintes divisões.
+\[
+  2048=9\cdot205+203,
+  \qquad
+  205=1\cdot203+2,
+  \qquad
+  203=101\cdot2+1.
+\]
+Assim, a fração começa por $[0;9,1,101,\ldots]$. Para cada quociente $b_j$,
+o código atualiza o par numerador-denominador por
+\[
+  (u_j,v_j)
+  =b_j(u_{j-1},v_{j-1})+(u_{j-2},v_{j-2}),
+\]
+com pares iniciais $(0,1)$ e $(1,0)$. Truncar após cada um dos três
+primeiros termos produz $0/1$, $1/9$ e $1/(9+1/1)=1/10$. O erro pode
+ser calculado exatamente.
+\[
+   \frac{205}{2048}-\frac1{10}=\frac1{10240}.
+\]
+
+De fato, $5^9\equiv20\pmod{33}$, enquanto $5^{10}\equiv1\pmod{33}$.
+Para certificar que o expoente 10 é mínimo, \codigo{interpret_measurement}
+tenta remover os fatores primos do \emph{denominador já verificado}. Temos
+$5^{10/2}\equiv23$ e $5^{10/5}\equiv25\pmod{33}$. Nenhuma remoção
+funciona, logo $r=10$. Esse teste basta porque todo expoente que devolve 1
+é múltiplo da ordem. O procedimento por divisão de tentativa em
+\codigo{prime_divisors} se aplica a esse denominador pequeno.
+
+\subsection*{Fatores, expoente privado e texto}
+
+A partir de $r=10$, resulta
+\[
+ z=5^5\bmod33=23,
+ \qquad
+ \text{mdc}(22,33)=11,
+ \qquad
+ \text{mdc}(24,33)=3.
+\]
+Logo $\varphi(33)=(3-1)(11-1)=20$. Como $3\cdot7=21\equiv1\pmod{20}$,
+temos $d=7$. Por exemplo, o último bloco da carta é $(8,25)$. A decifração
+dá $8^7\equiv2$ e $25^7\equiv31\pmod{33}$. O byte $2\cdot33+31=97$
+recupera o caractere \texttt{a}. Aplicando o mesmo procedimento a todos
+os blocos, obtemos \texttt{Bom dia}.
+
+A decifração também vale para dígitos que têm fator comum com $N$, como o
+3 da letra \texttt{o}. Para cada primo $p\mid N$, se $p\mid m$, então
+$m^{ed}\equiv m\equiv0\pmod p$. Se $p\nmid m$, o pequeno teorema de
+Fermat e a divisibilidade $p-1\mid ed-1$ dão a mesma congruência. O
+argumento vale também para $q$. O teorema chinês dos restos reúne as duas
+congruências em $m^{ed}\equiv m\pmod N$.
+
+\subsection{O efeito da precisão na recuperação da ordem}
+\label{sec:precisao}
+
+Repetimos o experimento com $N=33$ e $a=5$, variando apenas o número $t$
+de qubits de contagem. Definimos sucesso como recuperar a ordem em
+\emph{uma} medição usando os convergentes daquela leitura. Para cada $t$,
+o simulador produz $P_t(y)$, e o mesmo pós-processamento do notebook é
+aplicado a todos os resultados possíveis. Se $S_t$ é o conjunto de
+inteiros aceitos, a probabilidade do modelo é
+\[
+   p_t=\sum_{y\in S_t}P_t(y).
+\]
+Depois sorteamos 512 valores de $y$ para cada configuração e contamos
+quantos pertencem a $S_t$. O gerador dessa experiência usa semente 2026
+e é independente do gerador das duas medições da carta.
+
+\begin{center}
+  \begin{tabular}{|c|c|c|c|c|}
+    \hline
+Qubits $t$ & $Q=2^t$ & $p_t$ do modelo &
+Sucessos em 512 & Frequência observada \\
+\hline
+4  & 16   & $0{,}00\%$  & 0   & $0{,}00\%$  \\
+5  & 32   & $17{,}80\%$ & 93  & $18{,}16\%$ \\
+6  & 64   & $29{,}10\%$ & 149 & $29{,}10\%$ \\
+8  & 256  & $36{,}48\%$ & 195 & $38{,}09\%$ \\
+11 & 2048 & $39{,}64\%$ & 216 & $42{,}19\%$ \\
+\hline
+\end{tabular}
+\captionof{table}{Resultados reproduzíveis da última experiência do notebook.
+As probabilidades são somas sobre a distribuição ideal calculada em ponto
+flutuante.}
+\end{center}
+
+\subsection*{Por que quatro qubits deram zero?}
+
+Com $Q=16$, toda fração $y/16$ se reduz a um denominador que divide 16.
+Na fração contínua finita canônica de um número não inteiro, o último
+quociente é pelo menos 2. Pela recorrência dos denominadores, o anterior
+é no máximo a metade do último. Logo todos os convergentes próprios têm
+denominador no máximo 8, e o último tem denominador potência de 2.
+Nenhum é múltiplo de 10. Portanto nenhum resultado passa no teste, o que
+explica o zero exato desta configuração.
+
+\subsection*{Como interpretar os 216 sucessos}
+
+Com onze qubits, o desvio padrão da frequência observada é
+$\sqrt{p_t(1-p_t)/512}\approx 0{,}0216$. A diferença entre $42{,}19\%$
+e $39{,}64\%$ é de cerca de $1{,}2$ vezes esse desvio padrão. Acrescentar
+medições melhora a estimativa de $p_t$. Aumentar $t$ altera a própria
+distribuição e a resolução disponível. Para uma mesma base e medições
+independentes, a chance de pelo menos um sucesso em cinco tentativas é
+$1-(1-p_t)^5$, aproximadamente $92\%$ nesta configuração.
+
+\subsection{Implementação, alcance e reprodução}
+
+O notebook contém a narrativa e conduz os experimentos. A aritmética da
+mensagem, as transformações de amplitudes e os testes de ordem pertencem
+ao módulo \codigo{shor_lab.py}. Esse desenho permite variar a mensagem
+sem alterar o circuito e estudar a precisão mantendo a chave pública fixa.
+
+\subsection*{Custo e limites do modelo}
+
+O estado denso tem $2^{t+n}$ amplitudes complexas. Para $N=33$ são
+$2^{17}=131\,072$ amplitudes. Com 16 bytes por entrada, apenas a matriz
+ocupa 2\,MiB, além dos vetores temporários. Cada qubit adicional dobra
+esse custo. O circuito simula a transformada inversa com $t$ Hadamards,
+$t(t-1)/2$ rotações controladas e $\lfloor t/2\rfloor$ trocas. Já o
+multiplicador modular é representado como permutação, abstraindo as portas
+e os qubits auxiliares de uma implementação física.
+
+Na análise de Shor, a complexidade é polinomial no número de bits de $N$
+em um computador quântico com aritmética reversível eficiente \cite{shor}.
+O programa mede o comportamento de um simulador clássico ideal, com
+módulos pequenos e RSA didático determinístico. A conclusão experimental
+refere-se à relação entre precisão, interferência e recuperação da ordem.
+Esquemas padronizados de cifração RSA especificam uma codificação adicional,
+como OAEP \cite{rsa}.
+
+\subsection*{Como repetir}
+
+Na raiz do repositório, em um ambiente Python 3.10 ou superior com
+JupyterLab, NumPy e Matplotlib, execute \codigo{jupyter lab Shor_inbox.ipynb}.
+Para instalar essas dependências em um ambiente virtual ativo, use
+\codigo{python -m pip install jupyterlab numpy matplotlib}. Reinicie o
+kernel e execute todas as células na ordem. Os parâmetros da primeira
+experiência ficam na célula de envio da carta. O limite de 40 medições
+evita uma repetição indefinida em uma sequência inconclusiva. A função
+da tabela de precisão fixa sua própria semente. Para exportar os slides
+com o conteúdo e as saídas já salvas, use o comando abaixo na mesma pasta.
+\begin{verbatim}
+jupyter nbconvert --to slides --no-input Shor_inbox.ipynb
+\end{verbatim}
+
+
+
+
+\begin{thebibliography}{9}
+
+\bibitem{shor}
+Peter W. Shor.
+\emph{Polynomial-Time Algorithms for Prime Factorization and Discrete
+Logarithms on a Quantum Computer}.
+SIAM Journal on Computing, 26(5), 1484--1509, 1997.
+\href{https://arxiv.org/abs/quant-ph/9508027}{Versão do autor}.
+
+\bibitem{watrous}
+John Watrous.
+\emph{Shor's algorithm}.
+IBM Quantum Learning, curso Fundamentals of Quantum Algorithms.
+\href{https://quantum.cloud.ibm.com/learning/en/courses/fundamentals-of-quantum-algorithms/phase-estimation-and-factoring/shor-algorithm}{Lição sobre estimação de fase e fatoração}.
+
+\bibitem{rsa}
+K. Moriarty et al.
+\emph{PKCS \#1: RSA Cryptography Specifications Version 2.2}.
+RFC 8017, 2016. Seções 5.1 e 7.1.
+\href{https://www.rfc-editor.org/rfc/rfc8017}{Texto da especificação}.
+
+\bibitem{napkin}
+Evan Chen.
+\emph{An Infinitely Large Napkin}.
+\href{https://web.evanchen.cc/napkin.html}{Link para o projeto}
+
+\end{thebibliography}
 \end{document}
